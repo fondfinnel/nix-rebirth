@@ -56,7 +56,7 @@
           clang # c++
           ffmpegthumbnailer # dirvish
           vips # dirvish
-          xclip # org-download
+          xclip # ord-download
           tetex
           ispell
           tree-sitter

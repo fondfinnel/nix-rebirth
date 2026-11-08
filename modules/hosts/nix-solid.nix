@@ -53,31 +53,48 @@
           wayland.windowManager.hyprland.settings = {
             monitor = [
               # Monitors, requires specific placement or else placement is confused
-              "desc:Samsung Electric Company S22C650, preferred, auto-left ,1, transform, 1" # left monitor
-              "desc:ViewSonic Corporation XG2701 SERIES 0x01010101,highrr,0x0,1" # primary monitor
-              "desc:Hewlett Packard HP w1907 CNN7410T6R,preferred,auto-right,1" # right monitor
-              # other monitors to right
+              {
+                # left display
+                output = "desc:Samsung Electric Company S22C650";
+                mode = "highres";
+                position = "auto-left";
+                scale = 1;
+                transform = 1;
+              }
+              {
+                # primary monitor
+                output = "desc:ViewSonic Corporation XG2701 SERIES 0x01010101";
+                mode = "highrr";
+                position = "0x0";
+                scale = 1;
+              }
+              {
+                # right monitor
+                output = "desc:Hewlett Packard HP w1907 CNN7410T6R";
+                mode = "highres";
+                position = "auto-right";
+                scale = 1;
+              }
             ];
-            exec-once =
-              let
-                delay = "sleep 5; ";
-              in
-              [
-                "[workspace 3 silent]${delay}kitty rmpc"
-                "[workspace 5 silent]${delay}thunderbird"
-                "[workspace special:magic silent]kitty rmpc"
-                "[workspace special:discord silent]${delay}vesktop --disable-gpu"
-                "${delay}keepassxc"
-                "${delay}steam -silent"
-              ];
-
-            windowrule = [
-              # open pip windows on secondary display
-              "fullscreen 1, match:title ^(Picture-in-Picture)"
-              "monitor HDMI-A-1, match:title ^(Picture-in-Picture)"
-              "monitor HDMI-A-1, fullscreen 1, match:title ^(darktable - darkroom preview)"
+            window_rules = [
+              {
+                # darktable preview / firefox pip fullscreen, right monitor
+                match.title = "^(darktable - darkroom preview)";
+                fullscreen = true;
+                monitor = "HDMI-A-1";
+              }
             ];
           };
+
+          extraLuaFiles.startup.content = ''
+            hl.on("hyprland.start", function()
+                    hl.exec_cmd("${lib.getExe pkgs.thunderbird}", { workspace = "5 silent" })
+                    hl.exec_cmd("${lib.getExe pkgs.kitty} ${lib.getExe pkgs.rmpc}", { workspace = "special:magic silent" })
+                    hl.exec_cmd("${lib.getExe pkgs.vesktop} --disable-gpu", { workspace = "special:discord silent" })
+                    hl.exec_cmd("${lib.getExe pkgs.keepassxc} --minimized")
+                    hl.exec_cmd("${lib.getExe pkgs.steam} --silent")
+            end)
+          '';
         }
       ];
 
