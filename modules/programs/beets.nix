@@ -54,7 +54,7 @@
               "fetchart"
               "replaygain"
               "duplicates"
-              "beetcamp"
+              # "beetcamp"
             ];
 
             import = {
@@ -91,7 +91,7 @@
                 # ref:
                 #   https://beets.readthedocs.io/en/stable/plugins/albumtypes.html
                 #   https://beets.readthedocs.io/en/stable/reference/pathformat.html
-                default = "$albumartist/$atype/${shared}/$track - title";
+                default = "$albumartist/${shared}/$track - $title";
                 comp = "Various Artists/${shared}/$track - $artist - $title";
               };
 
@@ -122,7 +122,7 @@
               total = true;
             };
             fetchart.cover_format = "jpeg";
-            fetchart.max_filesize = "1MiB";
+            fetchart.max_filesize = 100000;
           };
         };
 

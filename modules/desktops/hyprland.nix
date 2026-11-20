@@ -212,7 +212,7 @@
               "${mainMod} SHIFT, A, movetoworkspace, special:note"
               "${mainMod} SHIFT, D, movetoworkspace, special:discord"
               # Application shortcuts
-              "${mainMod}, return, exec, ${lib.getExe pkgs.ghostty}" # open terminal
+              "${mainMod}, return, exec, ${lib.getExe pkgs.kitty}" # open terminal
 
               "${mainMod}, E, exec, ${lib.getExe pkgs.wlr-which-key}"
               "${mainMod}, R, exec, ${lib.getExe pkgs.walker}"

@@ -42,7 +42,7 @@
       hardware.keyboard.zsa.enable = true;
       hardware.keyboard.qmk.enable = true;
 
-      stylix.base16Scheme = "${pkgs.base16-schemes}/share/themes/ayu-dark.yaml";
+      stylix.base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
 
       home-manager.sharedModules = [
         {
