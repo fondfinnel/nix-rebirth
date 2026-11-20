@@ -45,4 +45,9 @@
 ;; Jujutsu ;;
 ;;;;;;;;;;;;;
 (package! majutsu :recipe (:host github :repo "0WD0/majutsu"))
+(package! jj-diff :recipe (:host github
+                           :repo "ccqpein/jj-diff.el"
+                           )
+  :pin "6d341c5cb489e6a69180c10d927fe1b79a79b2df"
+  )
 (package! jjdescription)
