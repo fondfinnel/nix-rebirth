@@ -186,6 +186,8 @@
         email = "natervader13@gmail.com";
       };
 
+      programs.mnamer.enable = true;
+
       programs.ssh.matchBlocks."git" = {
         host = "github.com codeberg.org";
         user = "git";
