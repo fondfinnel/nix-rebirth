@@ -39,7 +39,7 @@
             "episode_api" = "tvmaze";
             "episode_directory" = null;
             "episode_format" =
-              "{series} [tvmazeid-{id_tvmaze}]/Season {season:2}/S{season:02}E{episode:02} - {title}.{extension}";
+              "{series} [tvmazeid-{id_tvmaze}]/Season {season:2}/S{season:02}E{episode:02} - {title} ({date}).{extension}";
             "hits" = 5;
             "ignore" = [
               ".*sample.*"
@@ -65,7 +65,7 @@
             "no_guess" = false;
             "no_overwrite" = false;
             "no_style" = false;
-            "recurse" = true;
+            "recurse" = false;
             "replace_after" = {
               "&" = "and";
               ";" = ";";
