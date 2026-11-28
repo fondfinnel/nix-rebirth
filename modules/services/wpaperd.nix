@@ -53,6 +53,25 @@
       # fix for wpaperd, see https://github.com/danyspin97/wpaperd/issues/117
       # would need fixed after lua rewrite
       wayland.windowManager.hyprland.settings.render.expand_undersized_textures = false;
+
+      programs.wlr-which-key.settings.menu = [
+        {
+          key = "w";
+          desc = "wpaperd";
+          submenu = [
+            {
+              key = "n";
+              desc = "next wallpaper";
+              cmd = "${pkgs.wpaperd}/bin/wpaperctl next";
+            }
+            {
+              key = "p";
+              desc = "next wallpaper";
+              cmd = "${pkgs.wpaperd}/bin/wpaperctl previous";
+            }
+          ];
+        }
+      ];
     };
 
 }
