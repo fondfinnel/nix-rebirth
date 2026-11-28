@@ -1,189 +1,204 @@
-{ self, inputs, config, ... }: {
+{
+  self,
+  inputs,
+  config,
+  ...
+}:
+{
 
-  flake.homeModules.ironbar = { osConfig, inputs, lib, config, ... }: let
-    check = osConfig.headless-check;
-  in {
+  flake.homeModules.ironbar =
+    {
+      osConfig,
+      lib,
+      config,
+      ...
+    }:
+    let
+      check = osConfig.headless-check;
+    in
+    {
 
-    # not in nixpkgs, needs added from flake inputs
-    imports = [
-      inputs.ironbar.homeManagerModules.default
-    ];
+      # not in nixpkgs, needs added from flake inputs
+      imports = [
+        inputs.ironbar.homeManagerModules.default
+      ];
 
-    programs.ironbar =
-      {
+      programs.ironbar = {
         enable = lib.mkDefault check;
         systemd = lib.mkDefault check;
         # package = inputs.ironbar;
 
-        config = lib.mkDefault
-          rec {
-            anchor_to_edges = true;
-            position = "top";
-            height = 12;
+        config = lib.mkDefault rec {
+          anchor_to_edges = true;
+          position = "top";
+          height = 12;
 
-            # left modules
-            start = [
-              {
-                type = "workspaces";
-                hidden = [
-                  "special:discord"
-                  "special:magic"
-                ];
-                all_monitors = true;
-              }
-              {
-                type = "focused";
-                show_icon = true;
-                show_title = false;
-                icon_size = height + 4;
-              }
-            ];
-
-            center = [
-              {
-                type = "music";
-                format = "{artist} - {title}";
-                marquee.enable = true;
-                marquee.max_length = 28;
-                marquee.scroll_speed = 0.2;
-                player_type = if config.services.mpd.enable then "mpd" else "mpris";
-                music_dir = config.services.mpd.musicDirectory;
-                # icons = {
-                # TODO
-                # };
-              }
-            ];
-
-            # right modules
-            end = [
-              { type = "tray"; icon_size = height; }
-              # {
-              # type = "network_manager";
-              # }
-              {
-                type = "battery";
-                show_if = "ls /sys/class/power_supply/ | grep --quiet '^BAT'";
-              }
-              { type = "volume"; }
-              {
-                type = "sys_info";
-                format = [
-                  "{cpu_percent} "
-                  "{memory_percent} "
-                ];
-                interval.cpu = 1;
-              }
-              { type = "clock"; }
-              {
-                type = "notifications";
-                icons = {
-                  closed_none = "󰻞";
-                  closed_some = "󰭻";
-                };
-              }
-            ];
-
-          };
-
-        style = '' 
-            :root {
-                --color-dark-primary: ${config.lib.stylix.colors.withHashtag.base00};
-                --color-dark-secondary: ${config.lib.stylix.colors.withHashtag.base02};
-                --color-white: ${config.lib.stylix.colors.withHashtag.base05};
-                --color-active: ${config.lib.stylix.colors.withHashtag.base0D};
-                --color-urgent: ${config.lib.stylix.colors.withHashtag.base08};
-
-                --margin-lg: 0.5em;
-                --margin-sm: 0.25em;
+          # left modules
+          start = [
+            {
+              type = "workspaces";
+              hidden = [
+                "special:discord"
+                "special:magic"
+              ];
+              all_monitors = true;
             }
-
-            * {
-                font-family: ${config.stylix.fonts.monospace.name}, monospace;
-                font-size: ${builtins.toString (config.stylix.fonts.sizes.applications + 2)}px;
-                border: none;
-                border-radius: 0;
+            {
+              type = "focused";
+              show_icon = true;
+              show_title = false;
+              icon_size = height + 4;
             }
+          ];
 
-            scale > trough {
-                background-color: var(--color-dark-secondary);
+          center = [
+            {
+              type = "music";
+              format = "{artist} - {title}";
+              marquee.enable = true;
+              marquee.max_length = 28;
+              marquee.scroll_speed = 0.2;
+              player_type = if config.services.mpd.enable then "mpd" else "mpris";
+              music_dir = config.services.mpd.musicDirectory;
+              # icons = {
+              # TODO
+              # };
             }
+          ];
 
-            scale > trough > highlight {
-                background-color: var(--color-active);
-                border-style: solid;
-                border-color: var(--color-active);
-                border-width: 0.2em;
+          # right modules
+          end = [
+            {
+              type = "tray";
+              icon_size = height;
             }
+            # {
+            # type = "network_manager";
+            # }
+            {
+              type = "battery";
+              show_if = "ls /sys/class/power_supply/ | grep --quiet '^BAT'";
+            }
+            { type = "volume"; }
+            {
+              type = "sys_info";
+              format = [
+                "{cpu_percent} "
+                "{memory_percent} "
+              ];
+              interval.cpu = 1;
+            }
+            { type = "clock"; }
+            {
+              type = "notifications";
+              icons = {
+                closed_none = "󰻞";
+                closed_some = "󰭻";
+              };
+            }
+          ];
 
-            scale > trough > slider {
-                background-color: var(--color-white);
-            }
+        };
 
-            switch > slider {
-                background-color: var(--color-white);
-            }
+        style = ''
+          :root {
+              --color-dark-primary: ${config.lib.stylix.colors.withHashtag.base00};
+              --color-dark-secondary: ${config.lib.stylix.colors.withHashtag.base02};
+              --color-white: ${config.lib.stylix.colors.withHashtag.base05};
+              --color-active: ${config.lib.stylix.colors.withHashtag.base0D};
+              --color-urgent: ${config.lib.stylix.colors.withHashtag.base08};
 
-            switch:checked {
-                background-color: var(--color-active);
-            }
+              --margin-lg: 0.5em;
+              --margin-sm: 0.25em;
+          }
 
-            switch:not(:checked) {
-            background-color: var(--color-dark-secondary);
-            }
+          * {
+              font-family: ${config.stylix.fonts.monospace.name}, monospace;
+              font-size: ${builtins.toString (config.stylix.fonts.sizes.applications + 2)}px;
+              border: none;
+              border-radius: 0;
+          }
 
-            #bar, popover, popover contents, calendar, popover .view {
-                background-color: var(--color-dark-primary);
-            }
+          scale > trough {
+              background-color: var(--color-dark-secondary);
+          }
 
-            box, button, label {
-                background-color: #0000;
-                color: var(--color-white);
-            }
+          scale > trough > highlight {
+              background-color: var(--color-active);
+              border-style: solid;
+              border-color: var(--color-active);
+              border-width: 0.2em;
+          }
 
-            button {
-                padding-left: var(--margin-sm);
-                padding-right: var(--margin-sm);
-            }
+          scale > trough > slider {
+              background-color: var(--color-white);
+          }
 
-            button:hover, button:active, *:selected {
-                background-color: var(--color-dark-secondary);
-            }
+          switch > slider {
+              background-color: var(--color-white);
+          }
 
-            #end > * + * {
-                margin-left: var(--margin-lg);
-            }
+          switch:checked {
+              background-color: var(--color-active);
+          }
 
-            .sysinfo > * + * {
-                margin-left: var(--margin-sm);
-            }
+          switch:not(:checked) {
+          background-color: var(--color-dark-secondary);
+          }
 
-            .clock {
-                font-weight: bold;
-            }
+          #bar, popover, popover contents, calendar, popover .view {
+              background-color: var(--color-dark-primary);
+          }
 
-            .popup-clock .calendar-clock {
-                font-size: 2.0em;
-            }
+          box, button, label {
+              background-color: #0000;
+              color: var(--color-white);
+          }
 
-            .popup-clock .calendar .today {
-                background-color: var(--color-active);
-            }
+          button {
+              padding-left: var(--margin-sm);
+              padding-right: var(--margin-sm);
+          }
 
-            .workspaces .item.visible {
-                box-shadow: inset 0 -1px var(--color-active);
-            }
+          button:hover, button:active, *:selected {
+              background-color: var(--color-dark-secondary);
+          }
 
-            .workspaces .item.focused {
-                box-shadow: inset 0 -1px var(--color-white);
-                background-color: var(--color-dark-secondary);
-            }
+          #end > * + * {
+              margin-left: var(--margin-lg);
+          }
 
-            .workspaces .item.urgent {
-                background-color: var(--color-urgent);
-            }
+          .sysinfo > * + * {
+              margin-left: var(--margin-sm);
+          }
+
+          .clock {
+              font-weight: bold;
+          }
+
+          .popup-clock .calendar-clock {
+              font-size: 2.0em;
+          }
+
+          .popup-clock .calendar .today {
+              background-color: var(--color-active);
+          }
+
+          .workspaces .item.visible {
+              box-shadow: inset 0 -1px var(--color-active);
+          }
+
+          .workspaces .item.focused {
+              box-shadow: inset 0 -1px var(--color-white);
+              background-color: var(--color-dark-secondary);
+          }
+
+          .workspaces .item.urgent {
+              background-color: var(--color-urgent);
+          }
         '';
       };
 
-  };
+    };
 
 }

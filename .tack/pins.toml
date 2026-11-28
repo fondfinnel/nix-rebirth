@@ -1,0 +1,89 @@
+# tack pins
+# edit by hand or with tack add / rm / alias
+# nix reads pins.lock.json
+# this file drives tack update
+
+[tack]
+recomposable = true
+
+# shorturl schemes
+# scheme rest expands rest into {path}
+[shorturls]
+# gh = "github:{path}"
+
+# all_follow maps input names to the top-level pin they follow
+# opt out per-input with exclude_follow
+[all_follow]
+nixpkgs = "nixpkgs"
+# nixpkgs = ["nixpkgs-stable", "nixpkgs-unstable"]
+
+# inputs.<name> fields
+#   url             required, shorturl ok, ?rev=<sha> pins an exact commit
+#   type            flake (default), fetch, or fixed
+#   flake           legacy false means type = "fetch"
+#   follows         { child = "pin" } override map
+#   exclude_follow  all_follow names to skip
+#   dir             subdir holding flake.nix
+#   submodules      fetch git submodules
+#   unpack          fixed-only tarball or file
+[inputs]
+
+[inputs.nixpkgs]
+url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+
+[inputs.disko]
+url = "github:nix-community/disko"
+
+[inputs.firefox-addons]
+url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons"
+
+[inputs.firefox-addons.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts"
+
+[inputs.home-manager]
+url = "github:nix-community/home-manager/master"
+
+[inputs.home-manager.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.import-tree]
+url = "github:denful/import-tree"
+
+[inputs.ironbar]
+url = "github:JakeStanger/ironbar"
+
+[inputs.ironbar.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.nix-doom-emacs-unstraightened]
+url = "github:marienz/nix-doom-emacs-unstraightened"
+
+[inputs.nix-index-database]
+url = "github:nix-community/nix-index-database"
+
+[inputs.nix-index-database.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.nixos-hardware]
+url = "github:NixOS/nixos-hardware"
+
+[inputs.preservation]
+url = "github:nix-community/preservation"
+
+[inputs.quadlet-nix]
+url = "github:SEIAROTg/quadlet-nix"
+
+[inputs.sops-nix]
+url = "github:Mic92/sops-nix"
+
+[inputs.sops-nix.follows]
+nixpkgs = "nixpkgs"
+
+[inputs.stylix]
+url = "github:nix-community/stylix"
+
+[inputs.stylix.follows]
+nixpkgs = "nixpkgs"

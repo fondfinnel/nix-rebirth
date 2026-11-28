@@ -59,6 +59,8 @@
 
         hardware.enableAllFirmware = true;
 
+        programs.tack.enable = true;
+
       };
 
     };

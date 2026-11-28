@@ -51,10 +51,12 @@
       osConfig,
       config,
       lib,
+      inputs,
       pkgs,
       ...
     }:
     {
+
       home.stateVersion = lib.mkDefault osConfig.system.stateVersion;
 
       home.file.".face".source = lib.mkDefault ./tempface.jpg;
