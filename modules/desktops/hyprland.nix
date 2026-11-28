@@ -25,11 +25,13 @@
 
       imports = [
         self.homeModules.hypridle
+        self.homeModules.hyprtoolkit
         self.homeModules.gammastep
         self.homeModules.wpaperd
         self.homeModules.walker
         self.homeModules.ironbar
         self.homeModules.swaync
+        self.homeModules.walker
       ];
 
       services.hyprpolkitagent.enable = hyprenable;

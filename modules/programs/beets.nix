@@ -48,7 +48,7 @@
               "chroma"
               "albumtypes"
               "mbpseudo"
-              "discogs"
+              # "discogs"
               "missing"
               "autobpm"
               "fetchart"
