@@ -76,7 +76,7 @@
                 scale = 1;
               }
             ];
-            window_rules = [
+            window_rule = [
               {
                 # darktable preview / firefox pip fullscreen, right monitor
                 match.title = "^(darktable - darkroom preview)";
@@ -86,7 +86,7 @@
             ];
           };
 
-          extraLuaFiles.startup.content = ''
+          wayland.windowManager.hyprland.extraLuaFiles.startup.content = ''
             hl.on("hyprland.start", function()
                     hl.exec_cmd("${lib.getExe pkgs.thunderbird}", { workspace = "5 silent" })
                     hl.exec_cmd("${lib.getExe pkgs.kitty} ${lib.getExe pkgs.rmpc}", { workspace = "special:magic silent" })

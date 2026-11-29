@@ -50,9 +50,7 @@
 
       };
 
-      # fix for wpaperd, see https://github.com/danyspin97/wpaperd/issues/117
-      # would need fixed after lua rewrite
-      wayland.windowManager.hyprland.settings.render.expand_undersized_textures = false;
+      wayland.windowManager.hyprland.settings.config.render.expand_undersized_textures = false;
 
       programs.wlr-which-key.settings.menu = [
         {
