@@ -11,6 +11,7 @@
       osConfig,
       lib,
       config,
+      pkgs,
       ...
     }:
     let
@@ -23,10 +24,18 @@
         inputs.ironbar.homeManagerModules.default
       ];
 
+      home.preserve.directories = [
+        # logs stored here
+        # the unit likes to complain if it's not available on boot
+        # messes with home-manager-<user>.service
+        # most likely starts too early
+        ".local/share/ironbar"
+      ];
+
       programs.ironbar = {
         enable = lib.mkDefault check;
         systemd = lib.mkDefault check;
-        # package = inputs.ironbar;
+        package = pkgs.ironbar;
 
         config = lib.mkDefault rec {
           anchor_to_edges = true;
@@ -35,16 +44,16 @@
 
           # left modules
           start = [
+            # {
+            #   type = "workspaces";
+            #   hidden = [
+            #     "special:discord"
+            #     "special:magic"
+            #   ];
+            #   all_monitors = true;
+            # }
             {
-              type = "workspaces";
-              hidden = [
-                "special:discord"
-                "special:magic"
-              ];
-              all_monitors = true;
-            }
-            {
-              type = "focused";
+              type = "launcher";
               show_icon = true;
               show_title = false;
               icon_size = height + 4;
