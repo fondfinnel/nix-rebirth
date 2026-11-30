@@ -65,6 +65,8 @@
               write = true;
               log = "${mpdDir}/.database/beets/log.txt";
               bell = true;
+              duplicate_action = "upgrade";
+              default_action = "apply";
             };
 
             asciify_path = true;
