@@ -579,7 +579,7 @@
                 {
                   _args = [
                     "${mainMod} + return"
-                    (lua "hl.dsp.exec_cmd(\"${lib.getExe pkgs.kitty}\")")
+                    (lua "hl.dsp.exec_cmd(\"${lib.getExe pkgs.ghostty}\")")
                   ];
                 }
                 {

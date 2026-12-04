@@ -49,6 +49,7 @@ in {
     # keep previous selected file when rebooting
     home.preserve.directories = [
       ".cache/keepassxc"
+      ".local/state/keepassxc"
     ];
 
   };
