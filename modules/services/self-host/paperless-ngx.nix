@@ -28,6 +28,7 @@
         "${mainDir}/redis"
         "${storeDir}"
         "${storeDir}/paperless"
+        "${storeDir}/scans"
       ];
 
       sops.secrets."paperless/ngx" = { };
@@ -41,7 +42,13 @@
 
       # never leaving LAN
       virtualisation.quadlet.pods.paperless.podConfig = {
-        publishPorts = [ "20000:8000" ];
+        publishPorts = [
+          # paperless-ngx gui
+          "20000:8000"
+
+          # paperless-ai gui
+          "20001:3000"
+        ];
       };
 
       virtualisation.quadlet.containers =
@@ -104,24 +111,25 @@
             image = "docker.io/redis:8";
           };
 
-          # TODO quadlet
-          # paperless-ai = {
-          #   image = "docker.io/clusterzx/paperless-ai:latest";
-          #   # exposes :3000 internally
-          #   dependsOn = [ "paperless-ngx" ];
-          #   environmentFiles = [ config.sops.secrets."paperless/ai".path ];
-          #   environment = rec {
-          #     TZ = tz;
-          #     # inherits the same val
-          #     PAPERLESS_URL = "http://paperless-ngx:8000";
-          #     PAPERLESS_NGX_URL = PAPERLESS_URL;
-          #     PAPERLESS_HOST = PAPERLESS_URL;
-          #     PAPERLESS_API_URL = "${PAPERLESS_URL}/api";
+          paperless-ai.containerConfig = {
+            inherit
+              pod
+              pull
+              startWithPod
+              ;
 
-          #           # read vals directly
+            # internally uses 3000
+            image = "docker.io/clusterzx/paperless-ai:latest";
+            environments = {
+              TZ = tz;
+            };
 
-          #
-          #   };
+            volumes = [
+              "${mainDir}/paperless-ai:/app/data"
+              "${storeDir}/scans:/scans"
+            ];
+
+          };
 
         };
     };
