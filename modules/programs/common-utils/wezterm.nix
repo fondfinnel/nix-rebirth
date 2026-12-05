@@ -1,21 +1,35 @@
-{ self, inputs, config, ... }: {
+{
+  self,
+  inputs,
+  config,
+  ...
+}:
+{
 
-  flake.homeModules.common-utils = { pkgs, lib, config, ... }: {
-    
-    programs.wezterm = {
-      enable = lib.mkDefault false;
+  flake.homeModules.common-utils =
+    {
+      pkgs,
+      lib,
+      config,
+      ...
+    }:
+    {
 
-      settings.return = lib.mkDefault {
-        font = lib.generators.mkLuaInLine ''wezterm.font("Mononoki Nerd Font Mono")'';
-        font_size = 12;
-        dpi = 96;
+      programs.wezterm = {
+        enable = lib.mkDefault false;
 
-        # previous issues in hyprland, disable when hyprland is enabled
-        enable_wayland = config.wayland.windowManager.hyprland.enable != true;
+        settings = {
+          # it's nice but does not show status best under nix
+          # use_fancy_tab_bar = false;
+          window_frame.font_size = 8;
+
+          # compatible with kitty graphics
+          # safe default for me
+          set_environment_variables.TERM = "xterm-kitty";
+        };
+
       };
+
     };
-
-  };
-
 
 }

@@ -179,6 +179,7 @@
       };
       programs.emacs.enable = false;
 
+      programs.wezterm.enable = osConfig.headless-check;
       programs.ghostty.enable = osConfig.headless-check;
 
       programs.jujutsu.settings.user = {
