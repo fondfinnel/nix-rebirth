@@ -40,8 +40,6 @@
 
       # };
 
-      # let podman deal with the networking
-      # I could not  get native nixpkgs to work
       virtualisation.quadlet.containers.ollama.containerConfig = {
 
         image = "docker.io/ollama/ollama:latest";
@@ -61,6 +59,8 @@
         };
 
       };
+      virtualisation.quadlet.containers.ollama.serviceConfig.CPUQuota = "400%";
+
     };
 
 }

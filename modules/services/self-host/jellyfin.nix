@@ -39,7 +39,6 @@
         "${mainDir}/cache"
         "${mainDir}/upscale-models"
         "${mainDir}/wizarr"
-        "${mainDir}/audiomuse"
       ];
 
       # module requires quadlet-nix
@@ -54,6 +53,7 @@
 
           containers.jellyfin = {
             # serviceConfig.TimeoutStartSec = "60";
+            serviceConfig.CPUQuota = "800%";
             containerConfig = {
               image = "docker.io/jellyfin/jellyfin:latest";
               pull = "newer";
