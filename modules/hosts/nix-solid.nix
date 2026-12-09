@@ -86,15 +86,19 @@
             ];
           };
 
-          wayland.windowManager.hyprland.extraLuaFiles.startup.content = ''
-            hl.on("hyprland.start", function()
-                    hl.exec_cmd("${lib.getExe pkgs.thunderbird}", { workspace = "5 silent" })
-                    hl.exec_cmd("${lib.getExe pkgs.kitty} ${lib.getExe pkgs.rmpc}", { workspace = "special:magic silent" })
-                    hl.exec_cmd("${lib.getExe pkgs.vesktop} --disable-gpu", { workspace = "special:discord silent" })
-                    hl.exec_cmd("${lib.getExe pkgs.keepassxc} --minimized")
-                    hl.exec_cmd("${lib.getExe pkgs.steam} --silent")
-            end)
-          '';
+          wayland.windowManager.hyprland.extraLuaFiles.startup.content =
+            let
+              sleep = "sleep 3 ; ";
+            in
+            ''
+              hl.on("hyprland.start", function()
+                      hl.exec_cmd("${sleep}${lib.getExe pkgs.thunderbird}", { workspace = "5 silent" })
+                      hl.exec_cmd("${sleep}${lib.getExe pkgs.kitty} ${lib.getExe pkgs.rmpc}", { workspace = "special:magic silent" })
+                      hl.exec_cmd("${sleep}${lib.getExe pkgs.vesktop} --disable-gpu", { workspace = "special:discord silent" })
+                      hl.exec_cmd("${sleep}${lib.getExe pkgs.keepassxc} --minimized")
+                      hl.exec_cmd("${sleep}${lib.getExe pkgs.steam} --silent")
+              end)
+            '';
         }
       ];
 
