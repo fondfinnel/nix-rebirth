@@ -2,6 +2,7 @@
 
 ;; declare custom packages to be installed here
 ;; if it's not in nixpkgs, it needs to be pinned to a revision
+;; so far no luck with most of those though
 
 (package! sops)
 (package! figlet)
@@ -34,6 +35,8 @@
 ;; (package! md-roam  ;; markdown files for roam
 ;;   :recipe (:host github :repo "nobiot/md-roam")
 ;;   )
+
+(package! org-roam-gt)
 
 ;;;;;;;;;;;;;;;;;;;;;;;
 ;; ;;;;;;;;;;;;;;;;; ;;

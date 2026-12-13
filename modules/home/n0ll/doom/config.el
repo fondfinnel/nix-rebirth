@@ -252,6 +252,12 @@
 ;; 	 (prog-mode . org-roam-latte-mode)
 ;;          )
 ;;   )
+(use-package! org-roam-gt
+  :after org-roam
+  :config
+  (org-roam-gt-transient-mode 1)
+  (org-roam-gt-mode 1)
+  )
 
 ;;;;;;;;;;;;;
 
