@@ -154,10 +154,10 @@ For when battery or performance isn't as much of a concern. If it's a primary de
   };
 #+end_src
 
-*** preservation wrappers
-Impermanence is goofy, I couldn't get it going despite my best efforts. The main reason I wanted to use impermanence is due to how it integrates into home-manager as well. That, I thought, would be a lot cleaner considering how I've been building things using home-manager for majority of userspace configs.
+*** [[https://github.com/nix-community/preservation][preservation]] wrappers
+[[https://github.com/nix-community/impermanence][Impermanence]] is goofy, I couldn't get it going despite my best efforts. The main reason I wanted to use impermanence is due to how it integrates into home-manager as well. That, I thought, would be a lot cleaner considering how I've been building things using home-manager for majority of userspace configs.
 
-I ended up using the infrastructure that had come out of doing that and going to preservation instead. Preservation being a lot more cooperative, meant more success and less headroom in other ways. But no home-manager meant I had to come up with an in-house solution for managing user preserved directories in a similar manner.
+I ended up using the infrastructure that had come out of doing that and going to [[https://github.com/nix-community/preservation][preservation]] instead. Preservation being a lot more cooperative, meant more success and less headroom in other ways. But no home-manager meant I had to come up with an in-house solution for managing user preserved directories in a similar manner.
 
 Here is the main chunk of the preservation itself, where everything is merged into it's own options.
 
@@ -184,16 +184,14 @@ Here is the main chunk of the preservation itself, where everything is merged in
 ** Shared options
 
 *** Firefox
-Firefox profiles are declared with the user's profile itself. They get re-used with any of it's derivitives that can be declared in the same way (LibreWolf, Floorp, etc). By default, LibreWolf is enabled instead of Firefox.
+Firefox profiles get declared with the user's profile itself. They're re-used with any of it's derivatives that can be declared in the same way (LibreWolf, Floorp, etc). By default, LibreWolf is enabled instead of Firefox.
 
-There may be better ways to declare which one is enabled for the user, such as stating the package that Firefox builds on, but for the moment it's just conditional.
+There may be better ways to declare which one gets enabled for the user, such as stating the package that Firefox builds on, but for the moment it's just conditional.
+
+*** Jujutsu
+Since jj relies heavily on git as a backend for operations, it just makes sense to re-use the same values that git has assigned for jj directly. Anything shared between the two is done by default.
 
 * To-Do
-
-** TODO Write an internet radio service to self-host
-Would be cool. A neat little project of sorts.
-
-Might make it a separate flake and go from there.
 
 ** TODO Import custom docker images for stuff unavailable in nixpkgs
 Probably a good idea to have a dedicated area to have apps like this store shit.
@@ -205,9 +203,6 @@ Probably a good idea to have a dedicated area to have apps like this store shit.
 - [ ] fluxer instance
 
 ** TODO calibre-server and calibre-web
-** TODO ZFS
-*** DONE Sanoid or syncoid for snapshots
-*** DONE BACKUPS online
 ** TODO Caddy for reverse proxy?
 If cloudflared doesn't cut it, or if it's easier to manage through nixos itself
 ** TODO Set up service to unlock nix-heaven via ssh
