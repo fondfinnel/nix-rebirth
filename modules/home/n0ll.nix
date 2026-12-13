@@ -202,6 +202,7 @@
       programs.ledger.enable = true;
 
       programs.rimsort.enable = osConfig.headless-check;
+      programs.owmods.enable = osConfig.headless-check;
 
       programs.librewolf.enable = false;
       programs.firefox.enable = osConfig.headless-check;

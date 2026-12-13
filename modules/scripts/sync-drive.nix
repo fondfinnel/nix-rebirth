@@ -7,7 +7,7 @@
 
         unison = "${pkgs.unison}/bin/unison";
         computer-dir = "/home/n0ll";
-        flashdrive-dir = "/run/media/n0ll/DA14-9867";
+        flashdrive-dir = "/run/media/n0ll/6C8E-C079";
 
       in
       [
