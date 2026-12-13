@@ -43,6 +43,7 @@
   flake.homeModules.base =
     {
       lib,
+      inputs,
       osConfig,
       pkgs,
       ...

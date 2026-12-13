@@ -189,7 +189,7 @@
 
       programs.mnamer.enable = true;
 
-      programs.ssh.matchBlocks."git" = {
+      programs.ssh.settings."git" = {
         host = "github.com codeberg.org";
         user = "git";
         identityFile = [
