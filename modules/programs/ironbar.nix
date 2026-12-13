@@ -33,8 +33,8 @@
       ];
 
       programs.ironbar = {
-        enable = lib.mkDefault check;
-        systemd = lib.mkDefault check;
+        enable = lib.mkDefault false;
+        systemd = lib.mkDefault false;
         package = pkgs.ironbar;
 
         config = lib.mkDefault rec {

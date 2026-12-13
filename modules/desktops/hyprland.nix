@@ -29,7 +29,7 @@
         self.homeModules.gammastep
         self.homeModules.wpaperd
         self.homeModules.walker
-        self.homeModules.ironbar
+        self.homeModules.waybar
         self.homeModules.swaync
         self.homeModules.walker
       ];
